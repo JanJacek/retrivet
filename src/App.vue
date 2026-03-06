@@ -9,6 +9,7 @@
       <EmergencySection />
       <ClinicSection :values="clinicValues" />
       <TeamSection :team="team" />
+      <DirectionsSection />
       <ContactSection />
     </main>
   </div>
@@ -18,6 +19,7 @@
 import SiteHeader from '@/components/layout/SiteHeader.vue'
 import ClinicSection from '@/components/sections/ClinicSection.vue'
 import ContactSection from '@/components/sections/ContactSection.vue'
+import DirectionsSection from '@/components/sections/DirectionsSection.vue'
 import EmergencySection from '@/components/sections/EmergencySection.vue'
 import HeroSection from '@/components/sections/HeroSection.vue'
 import ServicesSection from '@/components/sections/ServicesSection.vue'
