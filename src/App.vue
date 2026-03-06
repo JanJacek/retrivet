@@ -9,6 +9,27 @@
       <EmergencySection />
       <ClinicSection :values="clinicValues" />
       <TeamSection :team="team" />
+      <section id="kariera" class="py-14">
+        <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
+          Sekcja 9 • Kariera
+        </p>
+        <h2 class="mt-2 font-serif text-3xl">Dołącz do zespołu Retrivet</h2>
+        <p class="mt-4 max-w-3xl text-[var(--color-muted)]">
+          Szukamy lekarzy weterynarii, techników i osób do rejestracji, które chcą pracować w
+          nowoczesnej, empatycznej przychodni. Wyślij CV na adres:
+          <a class="font-semibold text-[var(--color-ink)]" href="mailto:kariera@retrivet.pl">kariera@retrivet.pl</a>.
+        </p>
+      </section>
+      <section id="publikacje" class="py-14">
+        <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
+          Sekcja 10 • Publikacje
+        </p>
+        <h2 class="mt-2 font-serif text-3xl">Poradniki i aktualności</h2>
+        <p class="mt-4 max-w-3xl text-[var(--color-muted)]">
+          Regularnie publikujemy materiały o profilaktyce, żywieniu, opiece po zabiegach i
+          zdrowiu zwierząt senioralnych. Ta sekcja jest gotowa do podpięcia CMS lub bloga.
+        </p>
+      </section>
       <DirectionsSection />
       <ContactSection />
     </main>
