@@ -83,8 +83,8 @@ onMounted(() => {
     gsap.timeline({
       scrollTrigger: {
         trigger: statsSection ?? heroSection.value,
-        start: statsSection ? 'top bottom' : 'top 20%',
-        end: statsSection ? 'bottom 35%' : 'bottom top',
+        start: statsSection ? 'top top' : 'top 20%',
+        end: statsSection ? 'bottom top' : 'bottom top',
         scrub: true,
       },
     })
