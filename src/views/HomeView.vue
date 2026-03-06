@@ -9,6 +9,7 @@
       <EmergencySection />
       <ClinicSection :values="clinicValues" />
       <TeamSection :team="team" />
+      <PatientsSection />
       <DirectionsSection />
       <ContactSection />
     </main>
@@ -24,6 +25,7 @@ import ContactSection from '@/components/sections/ContactSection.vue'
 import DirectionsSection from '@/components/sections/DirectionsSection.vue'
 import EmergencySection from '@/components/sections/EmergencySection.vue'
 import HeroSection from '@/components/sections/HeroSection.vue'
+import PatientsSection from '@/components/sections/PatientsSection.vue'
 import ServicesSection from '@/components/sections/ServicesSection.vue'
 import TeamSection from '@/components/sections/TeamSection.vue'
 import TrustStatsSection from '@/components/sections/TrustStatsSection.vue'
@@ -35,6 +37,7 @@ const sectionThemes = [
   { id: 'nagla-pomoc', bg: '#e7effa', spot1: '#bdd3f2', spot2: '#b0c6e8' },
   { id: 'klinika', bg: '#eaf0fa', spot1: '#c4d3ee', spot2: '#b8c6e3' },
   { id: 'zespol', bg: '#f2ecfb', spot1: '#d9c9f0', spot2: '#ccbae6' },
+  { id: 'pacjenci', bg: '#fff5dd', spot1: '#ffe2a3', spot2: '#cdeeff' },
   { id: 'dojazd', bg: '#edf2f6', spot1: '#cad8e4', spot2: '#bdcfdd' },
   { id: 'kontakt', bg: '#ecf5f0', spot1: '#cce9dd', spot2: '#c3e2d6' },
 ] as const
