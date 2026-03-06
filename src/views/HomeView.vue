@@ -9,27 +9,6 @@
       <EmergencySection />
       <ClinicSection :values="clinicValues" />
       <TeamSection :team="team" />
-      <section id="kariera" class="py-14">
-        <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
-          Sekcja 9 • Kariera
-        </p>
-        <h2 class="mt-2 font-serif text-3xl">Dołącz do zespołu Retrivet</h2>
-        <p class="mt-4 max-w-3xl text-[var(--color-muted)]">
-          Szukamy lekarzy weterynarii, techników i osób do rejestracji, które chcą pracować w
-          nowoczesnej, empatycznej przychodni. Wyślij CV na adres:
-          <a class="font-semibold text-[var(--color-ink)]" href="mailto:kariera@retrivet.pl">kariera@retrivet.pl</a>.
-        </p>
-      </section>
-      <section id="adopcja" class="py-14">
-        <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
-          Sekcja 10 • Adopcja
-        </p>
-        <h2 class="mt-2 font-serif text-3xl">Wspieramy odpowiedzialną adopcję</h2>
-        <p class="mt-4 max-w-3xl text-[var(--color-muted)]">
-          Współpracujemy z lokalnymi fundacjami i domami tymczasowymi. Pomagamy w przygotowaniu
-          zwierząt do adopcji, profilaktyce oraz konsultacjach zdrowotnych po przyjęciu pupila do domu.
-        </p>
-      </section>
       <DirectionsSection />
       <ContactSection />
     </main>
@@ -56,8 +35,6 @@ const sectionThemes = [
   { id: 'nagla-pomoc', bg: '#edf3f9', spot1: '#dbe9f8', spot2: '#d5e2f3' },
   { id: 'klinika', bg: '#f2f5fa', spot1: '#e0e9f6', spot2: '#d9e0f1' },
   { id: 'zespol', bg: '#f6f3fa', spot1: '#e9e2f4', spot2: '#e2d9ee' },
-  { id: 'kariera', bg: '#f0f8f7', spot1: '#d9f0ee', spot2: '#d2e9e8' },
-  { id: 'adopcja', bg: '#f7f8f3', spot1: '#edf1df', spot2: '#e7ebd8' },
   { id: 'dojazd', bg: '#f3f5f7', spot1: '#e2e7ec', spot2: '#dbe2e8' },
   { id: 'kontakt', bg: '#f5f8f6', spot1: '#e7f4ee', spot2: '#dff2ee' },
 ] as const

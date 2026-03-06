@@ -1,4 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import AdoptionView from '@/views/AdoptionView.vue'
+import CareerView from '@/views/CareerView.vue'
 import HomeView from '@/views/HomeView.vue'
 import ShopView from '@/views/ShopView.vue'
 
@@ -14,6 +16,16 @@ const router = createRouter({
       path: '/sklep',
       name: 'shop',
       component: ShopView,
+    },
+    {
+      path: '/kariera',
+      name: 'career',
+      component: CareerView,
+    },
+    {
+      path: '/adopcja',
+      name: 'adoption',
+      component: AdoptionView,
     },
   ],
 })

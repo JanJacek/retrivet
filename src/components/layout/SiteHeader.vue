@@ -53,8 +53,8 @@ import { ref } from 'vue'
 const navItems = [
   { id: 'kontakt', label: 'Kontakt', href: '/#kontakt', newTab: false },
   { id: 'sklep', label: 'Sklep', href: '/sklep', newTab: true },
-  { id: 'kariera', label: 'Kariera', href: '/#kariera', newTab: false },
-  { id: 'adopcja', label: 'Adopcja', href: '/#adopcja', newTab: false },
+  { id: 'kariera', label: 'Kariera', href: '/kariera', newTab: false },
+  { id: 'adopcja', label: 'Adopcja', href: '/adopcja', newTab: false },
 ] as const
 
 const activeNav = ref<(typeof navItems)[number]['id'] | null>(null)
