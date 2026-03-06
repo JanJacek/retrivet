@@ -16,6 +16,8 @@
         v-for="item in navItems"
         :key="item.id"
         :href="item.href"
+        :target="item.newTab ? '_blank' : undefined"
+        :rel="item.newTab ? 'noopener noreferrer' : undefined"
         :class="
           activeNav === item.id
             ? 'inline-flex h-8 items-center rounded-full bg-[var(--color-primary)] px-4 text-white'
@@ -36,7 +38,7 @@
         +48 123 456 789
       </a>
       <a
-        href="#kontakt"
+        href="/#kontakt"
         class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-transparent text-[var(--color-muted)] transition hover:text-[var(--color-ink)]"
       >
         <i class="mdi mdi-phone text-base leading-none" aria-hidden="true" />
@@ -49,10 +51,10 @@
 import { ref } from 'vue'
 
 const navItems = [
-  { id: 'kontakt', label: 'Kontakt', href: '#kontakt' },
-  { id: 'sklep', label: 'Sklep', href: '#sklep' },
-  { id: 'kariera', label: 'Kariera', href: '#kariera' },
-  { id: 'adopcja', label: 'Adopcja', href: '#adopcja' },
+  { id: 'kontakt', label: 'Kontakt', href: '/#kontakt', newTab: false },
+  { id: 'sklep', label: 'Sklep', href: '/sklep', newTab: true },
+  { id: 'kariera', label: 'Kariera', href: '/#kariera', newTab: false },
+  { id: 'adopcja', label: 'Adopcja', href: '/#adopcja', newTab: false },
 ] as const
 
 const activeNav = ref<(typeof navItems)[number]['id'] | null>(null)
