@@ -1,5 +1,9 @@
 <template>
-  <section id="klinika" class="grid gap-8 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+  <section
+    id="klinika"
+    ref="clinicSection"
+    class="grid gap-8 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-start"
+  >
     <div class="lg:pr-8">
       <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
         Sekcja 5 • Nasza klinika
@@ -29,10 +33,15 @@
       <figure
         v-for="(photo, index) in galleryPhotos"
         :key="photo.caption"
+        :ref="(el) => setGalleryCardRef(el, index)"
         :class="photo.layout"
-        class="relative overflow-hidden rounded-3xl"
+        class="relative overflow-hidden rounded-3xl will-change-[opacity,transform]"
       >
-        <img class="h-48 w-full object-cover sm:h-56 lg:h-full" :src="photo.src" :alt="photo.alt" />
+        <img
+          class="h-48 w-full object-cover will-change-transform sm:h-56 lg:h-full"
+          :src="photo.src"
+          :alt="photo.alt"
+        />
         <figcaption
           class="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold"
         >
@@ -44,6 +53,9 @@
 </template>
 
 <script setup lang="ts">
+import { onMounted, onUnmounted, ref } from 'vue'
+import { gsap, initMagicScroll } from '@/lib/magic-scroll'
+
 const props = defineProps<{
   values: Array<{
     title: string
@@ -90,4 +102,87 @@ const galleryPhotos = [
     layout: 'lg:col-span-3 lg:row-span-1',
   },
 ] as const
+
+const clinicSection = ref<HTMLElement | null>(null)
+const galleryCardRefs = ref<Array<HTMLElement | null>>([])
+
+let ctx: gsap.Context | null = null
+
+function setGalleryCardRef(el: Element | { $el?: Element } | null, index: number) {
+  const target = el instanceof HTMLElement ? el : el && '$el' in el ? el.$el : null
+  if (!(target instanceof HTMLElement)) {
+    return
+  }
+  galleryCardRefs.value[index] = target
+}
+
+onMounted(() => {
+  if (!clinicSection.value || galleryCardRefs.value.length === 0) {
+    return
+  }
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return
+  }
+
+  initMagicScroll()
+
+  ctx = gsap.context(() => {
+    const cards = galleryCardRefs.value.filter((card): card is HTMLElement => Boolean(card))
+
+    cards.forEach((card, index) => {
+      const direction = index % 2 === 0 ? 1 : -1
+
+      gsap.fromTo(
+        card,
+        {
+          opacity: 0.35,
+          y: 42,
+          rotate: direction * 2.2,
+          scale: 0.94,
+        },
+        {
+          opacity: 1,
+          y: 0,
+          rotate: 0,
+          scale: 1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 88%',
+            end: 'top 56%',
+            scrub: true,
+          },
+        },
+      )
+
+      const image = card.querySelector('img')
+      if (image) {
+        gsap.fromTo(
+          image,
+          {
+            scale: 1.16,
+            y: direction * 22,
+          },
+          {
+            scale: 1.02,
+            y: -direction * 14,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true,
+            },
+          },
+        )
+      }
+    })
+  }, clinicSection)
+})
+
+onUnmounted(() => {
+  ctx?.revert()
+  ctx = null
+})
 </script>
