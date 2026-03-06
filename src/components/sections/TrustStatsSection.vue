@@ -6,7 +6,15 @@
       :ref="(el) => setCardRef(el, index)"
       class="will-change-[opacity,transform]"
     >
-      <StatCard :title="stat.title" :value="stat.value" :caption="stat.caption" :tone="stat.tone" />
+      <StatCard
+        :title="stat.title"
+        :value="stat.value"
+        :caption="stat.caption"
+        :tone="stat.tone"
+        :cta-label="stat.ctaLabel"
+        :cta-href="stat.ctaHref"
+        :cta-icon="stat.ctaIcon"
+      />
     </div>
   </section>
 </template>
@@ -22,6 +30,9 @@ defineProps<{
     value: string
     caption: string
     tone?: 'default' | 'soft' | 'primary'
+    ctaLabel?: string
+    ctaHref?: string
+    ctaIcon?: string
   }>
 }>()
 

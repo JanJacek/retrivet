@@ -57,10 +57,13 @@ const trustStats = [
     tone: 'soft' as const,
   },
   {
-    title: 'Doświadczenie',
-    value: '14+ lat praktyki',
-    caption: 'zespół lekarzy i techników weterynarii',
-    tone: 'primary' as const,
+    title: 'Dojazd',
+    value: 'ul. Weterynaryjna 12',
+    caption: '00-000 Warszawa',
+    tone: 'soft' as const,
+    ctaLabel: 'Nawiguj',
+    ctaHref: 'https://maps.google.com/?q=ul.+Weterynaryjna+12+Warszawa',
+    ctaIcon: 'mdi-navigation-variant',
   },
 ]
 

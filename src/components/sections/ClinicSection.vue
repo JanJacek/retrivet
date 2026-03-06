@@ -1,12 +1,12 @@
 <template>
-  <section id="klinika" class="py-14">
-    <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
-      Sekcja 5 • Nasza klinika
-    </p>
-    <h2 class="mt-2 font-serif text-3xl">Miejsce, które tworzymy razem z opiekunami zwierząt</h2>
+  <section id="klinika" class="grid gap-8 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+    <div class="lg:pr-8">
+      <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
+        Sekcja 5 • Nasza klinika
+      </p>
+      <h2 class="mt-2 font-serif text-3xl">Miejsce, które tworzymy razem z opiekunami zwierząt</h2>
 
-    <div class="mt-8 grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-      <div class="relative lg:pr-8">
+      <div class="relative mt-8">
         <div class="absolute left-4 top-1 h-[calc(100%-1.5rem)] w-px bg-[var(--color-border)]" />
 
         <article
@@ -23,20 +23,20 @@
           <p class="mt-2 text-sm leading-relaxed text-[var(--color-muted)]">{{ value.text }}</p>
         </article>
       </div>
+    </div>
 
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-6 lg:grid-rows-[10rem_10rem_10rem_10rem]">
-        <figure
-          v-for="(photo, index) in galleryPhotos"
-          :key="photo.caption"
-          :class="photo.layout"
-          class="relative overflow-hidden rounded-3xl"
-        >
-          <img class="h-48 w-full object-cover sm:h-56 lg:h-full" :src="photo.src" :alt="photo.alt" />
-          <figcaption class="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold">
-            {{ photo.caption }}
-          </figcaption>
-        </figure>
-      </div>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-6 lg:grid-rows-[10rem_10rem_10rem_10rem]">
+      <figure
+        v-for="(photo, index) in galleryPhotos"
+        :key="photo.caption"
+        :class="photo.layout"
+        class="relative overflow-hidden rounded-3xl"
+      >
+        <img class="h-48 w-full object-cover sm:h-56 lg:h-full" :src="photo.src" :alt="photo.alt" />
+        <figcaption class="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold">
+          {{ photo.caption }}
+        </figcaption>
+      </figure>
     </div>
   </section>
 </template>
