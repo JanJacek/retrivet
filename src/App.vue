@@ -100,5 +100,89 @@ const team = [
     image:
       'https://images.unsplash.com/photo-1612531385446-f7b3b4b2bcd3?auto=format&fit=crop&w=900&q=80',
   },
+  {
+    name: 'lek. wet. Katarzyna Nowak',
+    role: 'Dermatologia',
+    image:
+      'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    name: 'lek. wet. Piotr Zielinski',
+    role: 'Kardiologia',
+    image:
+      'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    name: 'lek. wet. Marta Wisniewska',
+    role: 'Stomatologia',
+    image:
+      'https://images.unsplash.com/photo-1594824475544-3fa0f3b63f32?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    name: 'lek. wet. Tomasz Lewandowski',
+    role: 'Ortopedia',
+    image:
+      'https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    name: 'lek. wet. Joanna Kowalczyk',
+    role: 'Onkologia',
+    image:
+      'https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    name: 'lek. wet. Adam Wrobel',
+    role: 'Neurologia',
+    image:
+      'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    name: 'lek. wet. Ewa Kaminska',
+    role: 'Okulistyka',
+    image:
+      'https://images.unsplash.com/photo-1551884831-bbf3cdc6469e?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    name: 'lek. wet. Pawel Maj',
+    role: 'Anestezjologia',
+    image:
+      'https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    name: 'lek. wet. Monika Sikora',
+    role: 'Behawiorystyka',
+    image:
+      'https://images.unsplash.com/photo-1614436163996-25cee5f54290?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    name: 'lek. wet. Grzegorz Kaczmarek',
+    role: 'Chirurgia miękka',
+    image:
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    name: 'lek. wet. Alicja Baran',
+    role: 'Interna',
+    image:
+      'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    name: 'lek. wet. Rafal Dudek',
+    role: 'USG',
+    image:
+      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    name: 'lek. wet. Natalia Czarnecka',
+    role: 'Diagnostyka laboratoryjna',
+    image:
+      'https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    name: 'lek. wet. Michal Jablonski',
+    role: 'Ortopedia',
+    image:
+      'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=900&q=80',
+  },
 ]
 </script>
