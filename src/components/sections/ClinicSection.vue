@@ -4,7 +4,7 @@
       <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
         Sekcja 5 • Nasza klinika
       </p>
-      <h2 class="mt-2 font-serif text-3xl">Miejsce, które tworzymy razem z opiekunami zwierząt</h2>
+      <h2 class="mt-2 font-serif text-3xl">Miejsce, które tworzymy wspólnie</h2>
 
       <div class="relative mt-8">
         <div class="absolute left-4 top-1 h-[calc(100%-1.5rem)] w-px bg-[var(--color-border)]" />
@@ -33,7 +33,9 @@
         class="relative overflow-hidden rounded-3xl"
       >
         <img class="h-48 w-full object-cover sm:h-56 lg:h-full" :src="photo.src" :alt="photo.alt" />
-        <figcaption class="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold">
+        <figcaption
+          class="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold"
+        >
           {{ photo.caption }}
         </figcaption>
       </figure>
