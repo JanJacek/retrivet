@@ -13,6 +13,13 @@
       class="hidden h-10 items-center gap-1 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] p-1 text-sm font-semibold md:flex md:justify-self-start"
     >
       <a
+        href="/"
+        class="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-muted)] transition hover:bg-[var(--color-surface-soft)] hover:text-[var(--color-ink)]"
+        aria-label="Strona główna"
+      >
+        <i class="mdi mdi-home-outline text-base leading-none" aria-hidden="true" />
+      </a>
+      <a
         v-for="item in navItems"
         :key="item.id"
         :href="item.href"
@@ -39,7 +46,7 @@
       </a>
       <a
         href="/#kontakt"
-        class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-transparent text-[var(--color-muted)] transition hover:text-[var(--color-ink)]"
+        class="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-muted)] transition hover:bg-[var(--color-surface-soft)] hover:text-[var(--color-ink)]"
       >
         <i class="mdi mdi-phone text-base leading-none" aria-hidden="true" />
       </a>
@@ -52,7 +59,7 @@ import { ref } from 'vue'
 
 const navItems = [
   { id: 'kontakt', label: 'Kontakt', href: '/#kontakt', newTab: false },
-  { id: 'sklep', label: 'Sklep', href: '/sklep', newTab: true },
+  { id: 'sklep', label: 'Sklep', href: '/sklep', newTab: false },
   { id: 'kariera', label: 'Kariera', href: '/kariera', newTab: false },
   { id: 'adopcja', label: 'Adopcja', href: '/adopcja', newTab: false },
 ] as const
