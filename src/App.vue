@@ -96,20 +96,22 @@ const team = [
       <section id="zaufanie" class="grid gap-4 py-10 sm:grid-cols-3">
         <article class="rounded-3xl bg-[var(--color-surface)] p-6 shadow-sm">
           <p class="text-sm font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
+            Dni otwarcia
+          </p>
+          <p class="mt-2 text-3xl font-semibold">6 dni w tygodniu</p>
+          <p class="mt-2 text-sm text-[var(--color-muted)]">poniedziałek - sobota (w tygodniu)</p>
+        </article>
+        <article class="rounded-3xl bg-[var(--color-surface-soft)] p-6">
+          <p class="text-sm font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
             Godziny otwarcia
           </p>
           <p class="mt-2 text-3xl font-semibold">08:00 - 20:00</p>
           <p class="mt-2 text-sm text-[var(--color-muted)]">pon. - pt. | sobota: 09:00 - 14:00</p>
         </article>
-        <article class="rounded-3xl bg-[var(--color-surface-soft)] p-6">
-          <p class="text-sm font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
-            Dni otwarcia
-          </p>
-          <p class="mt-2 text-3xl font-semibold">6 dni</p>
-          <p class="mt-2 text-sm text-[var(--color-muted)]">poniedziałek - sobota</p>
-        </article>
         <article class="rounded-3xl bg-[var(--color-primary)] p-6 text-white">
-          <p class="text-sm font-semibold uppercase tracking-[0.12em] text-white/80">Doświadczenie</p>
+          <p class="text-sm font-semibold uppercase tracking-[0.12em] text-white/80">
+            Doświadczenie
+          </p>
           <p class="mt-2 text-3xl font-semibold">14+ lat praktyki</p>
           <p class="mt-2 text-sm text-white/80">zespół lekarzy i techników weterynarii</p>
         </article>
