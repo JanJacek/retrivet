@@ -1,5 +1,10 @@
 <template>
-  <section ref="statsSection" id="zaufanie" class="grid gap-4 py-10 sm:grid-cols-3">
+  <section
+    ref="statsSection"
+    id="zaufanie"
+    :style="sectionStyle"
+    class="grid gap-4 pt-10 sm:grid-cols-3"
+  >
     <div
       v-for="(stat, index) in stats"
       :key="stat.title"
@@ -26,6 +31,11 @@ const props = defineProps<{
 
 const statsSection = ref<HTMLElement | null>(null)
 const cardStyles = ref<Array<Record<string, string>>>([])
+const sectionStyle = ref<Record<string, string>>({
+  paddingBottom: '2.5rem',
+  marginBottom: '0px',
+  transform: 'translate3d(0, 0, 0)',
+})
 
 let rafId = 0
 let prefersReducedMotion = false
@@ -39,6 +49,11 @@ function setDefaultStyles() {
     opacity: '1',
     transform: 'translate3d(0, 0, 0) scale(1)',
   }))
+  sectionStyle.value = {
+    paddingBottom: '2.5rem',
+    marginBottom: '0px',
+    transform: 'translate3d(0, 0, 0)',
+  }
 }
 
 function updateCardStyles() {
@@ -60,6 +75,13 @@ function updateCardStyles() {
       transform: `translate3d(0, ${-phase * 26}px, 0) scale(${1 - phase * 0.04})`,
     }
   })
+
+  const collapseProgress = clamp((progress - 0.35) / 0.45, 0, 1)
+  sectionStyle.value = {
+    paddingBottom: `${Math.max(0.75, 2.5 - collapseProgress * 1.75)}rem`,
+    marginBottom: `${-collapseProgress * 110}px`,
+    transform: `translate3d(0, ${-collapseProgress * 36}px, 0)`,
+  }
 }
 
 function onScroll() {
