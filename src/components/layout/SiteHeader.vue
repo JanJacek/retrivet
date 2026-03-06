@@ -11,9 +11,10 @@
     </div>
     <a
       href="#kontakt"
-      class="rounded-full bg-[var(--color-primary)] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--color-primary-strong)]"
+      class="inline-flex items-center gap-2 rounded-full bg-[var(--color-primary)] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--color-primary-strong)]"
     >
-      Umów wizytę
+      <i class="mdi mdi-phone text-base leading-none" aria-hidden="true" />
+      <span>Umów wizytę</span>
     </a>
   </header>
 </template>

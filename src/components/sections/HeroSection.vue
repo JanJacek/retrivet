@@ -11,7 +11,9 @@
         Sekcja 1 • Opieka całodobowa
       </p>
       <h1 class="font-serif text-4xl leading-tight sm:text-5xl lg:text-6xl">
-        Troskliwa opieka weterynaryjna dla psów i kotów
+        Troskliwa opieka weterynaryjna
+        <br />
+        dla psów i kotów
       </h1>
       <p class="mt-5 max-w-xl text-[var(--color-muted)]">
         W Retrivet łączymy szybkie decyzje kliniczne z empatycznym podejściem. Diagnoza, leczenie i
@@ -20,8 +22,10 @@
       <div class="mt-8 flex flex-wrap gap-3">
         <a
           :href="calendarLink"
-          class="rounded-full bg-[var(--color-ink)] px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90"
-          >Zaplanuj wizytę</a
+          class="inline-flex items-center gap-2 rounded-full bg-[var(--color-ink)] px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+        >
+          <i class="mdi mdi-calendar-month text-base leading-none" aria-hidden="true" />
+          <span>Zaplanuj wizytę</span></a
         >
       </div>
     </div>
