@@ -1,12 +1,66 @@
 <script setup lang="ts">
+import { computed, ref } from 'vue'
+
 const services = [
-  'Profilaktyka i szczepienia',
-  'Interna i diagnostyka laboratoryjna',
-  'USG oraz RTG na miejscu',
-  'Chirurgia miękka i zabiegi planowe',
-  'Stomatologia zwierząt',
-  'Porady dietetyczne i opieka senioralna',
+  { name: 'Profilaktyka i szczepienia', category: 'Profilaktyka' },
+  { name: 'Bilans zdrowia psa i kota', category: 'Profilaktyka' },
+  { name: 'Odrobaczanie i ochrona przeciwpasożytnicza', category: 'Profilaktyka' },
+  { name: 'Interna i diagnostyka laboratoryjna', category: 'Diagnostyka' },
+  { name: 'USG jamy brzusznej', category: 'Diagnostyka' },
+  { name: 'RTG cyfrowe na miejscu', category: 'Diagnostyka' },
+  { name: 'EKG i konsultacje kardiologiczne', category: 'Diagnostyka' },
+  { name: 'Chirurgia miękka i zabiegi planowe', category: 'Zabiegi' },
+  { name: 'Kastracja i sterylizacja', category: 'Zabiegi' },
+  { name: 'Stomatologia zwierząt', category: 'Zabiegi' },
+  { name: 'Leczenie ran i opatrunki specjalistyczne', category: 'Zabiegi' },
+  { name: 'Porady dietetyczne i opieka senioralna', category: 'Opieka stała' },
+  { name: 'Prowadzenie pacjentów przewlekle chorych', category: 'Opieka stała' },
+  { name: 'Konsultacje behawioralne', category: 'Opieka stała' },
 ]
+
+const servicesPerPage = 6
+const selectedCategory = ref('Wszystkie')
+const searchQuery = ref('')
+const visibleServicesCount = ref(servicesPerPage)
+
+const serviceCategories = computed(() => [
+  'Wszystkie',
+  ...new Set(services.map((service) => service.category)),
+])
+
+const filteredServices = computed(() => {
+  const query = searchQuery.value.trim().toLowerCase()
+  return services.filter((service) => {
+    const categoryMatch =
+      selectedCategory.value === 'Wszystkie' || service.category === selectedCategory.value
+    const queryMatch =
+      query.length === 0 ||
+      service.name.toLowerCase().includes(query) ||
+      service.category.toLowerCase().includes(query)
+    return categoryMatch && queryMatch
+  })
+})
+
+const visibleServices = computed(() => filteredServices.value.slice(0, visibleServicesCount.value))
+const hasMoreServices = computed(() => visibleServices.value.length < filteredServices.value.length)
+const canCollapseServices = computed(
+  () =>
+    filteredServices.value.length > servicesPerPage &&
+    visibleServicesCount.value > servicesPerPage,
+)
+
+function selectCategory(category: string) {
+  selectedCategory.value = category
+  visibleServicesCount.value = servicesPerPage
+}
+
+function showMoreServices() {
+  visibleServicesCount.value += servicesPerPage
+}
+
+function collapseServices() {
+  visibleServicesCount.value = servicesPerPage
+}
 
 const team = [
   {
@@ -125,21 +179,74 @@ const team = [
           <h2 class="mt-2 font-serif text-3xl sm:text-4xl">
             Kompleksowe leczenie w jednej przychodni
           </h2>
-          <ul class="mt-6 grid gap-3 sm:grid-cols-2">
-            <li
-              v-for="item in services"
-              :key="item"
-              class="rounded-2xl bg-[var(--color-surface)] p-4 shadow-sm"
+          <div class="mt-6 flex flex-wrap gap-2">
+            <button
+              v-for="category in serviceCategories"
+              :key="category"
+              type="button"
+              class="rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition"
+              :class="
+                selectedCategory === category
+                  ? 'bg-[var(--color-primary)] text-white'
+                  : 'bg-[var(--color-surface)] text-[var(--color-muted)] hover:text-[var(--color-ink)]'
+              "
+              @click="selectCategory(category)"
             >
-              {{ item }}
-            </li>
-          </ul>
+              {{ category }}
+            </button>
+          </div>
+          <label class="mt-4 block">
+            <span class="sr-only">Szukaj usługi</span>
+            <input
+              v-model="searchQuery"
+              type="text"
+              placeholder="Szukaj usługi..."
+              class="w-full rounded-2xl bg-[var(--color-surface)] px-4 py-3 text-sm outline-none ring-1 ring-transparent transition placeholder:text-[var(--color-muted)] focus:ring-[var(--color-primary)]"
+            />
+          </label>
+          <div class="min-h-[26rem]">
+            <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+              <li
+                v-for="item in visibleServices"
+                :key="item.name"
+                class="rounded-2xl bg-[var(--color-surface)] p-4 shadow-sm"
+              >
+                <p class="font-semibold">{{ item.name }}</p>
+                <p class="mt-1 text-xs uppercase tracking-[0.1em] text-[var(--color-muted)]">
+                  {{ item.category }}
+                </p>
+              </li>
+            </ul>
+            <p v-if="filteredServices.length === 0" class="mt-4 text-sm text-[var(--color-muted)]">
+              Brak usług dla podanych kryteriów.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <button
+                v-if="hasMoreServices"
+                type="button"
+                class="rounded-full bg-[var(--color-ink)] px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+                @click="showMoreServices"
+              >
+                Pokaż więcej usług
+              </button>
+              <button
+                v-if="canCollapseServices"
+                type="button"
+                class="rounded-full bg-[var(--color-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--color-ink)] transition hover:opacity-90"
+                @click="collapseServices"
+              >
+                Zwiń listę
+              </button>
+            </div>
+          </div>
         </div>
-        <img
-          class="h-[22rem] w-full rounded-[2rem] object-cover lg:order-1 lg:h-full"
-          src="https://images.unsplash.com/photo-1583512603805-3cc6b41f3edb?auto=format&fit=crop&w=1200&q=80"
-          alt="Pies podczas badania w gabinecie"
-        />
+        <div class="lg:order-1 lg:sticky lg:top-6 lg:self-start">
+          <img
+            class="h-[22rem] w-full rounded-[2rem] object-cover lg:h-[34rem]"
+            src="https://images.unsplash.com/photo-1583512603805-3cc6b41f3edb?auto=format&fit=crop&w=1200&q=80"
+            alt="Pies podczas badania w gabinecie"
+          />
+        </div>
       </section>
 
       <section
