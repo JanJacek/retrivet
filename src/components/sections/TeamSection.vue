@@ -1,15 +1,3 @@
-<script setup lang="ts">
-import TeamMemberCard from '@/components/shared/TeamMemberCard.vue'
-
-defineProps<{
-  team: Array<{
-    name: string
-    role: string
-    image: string
-  }>
-}>()
-</script>
-
 <template>
   <section id="zespol" class="grid gap-8 py-10 lg:grid-cols-[1.1fr_0.9fr]">
     <div>
@@ -33,3 +21,15 @@ defineProps<{
     </div>
   </section>
 </template>
+
+<script setup lang="ts">
+import TeamMemberCard from '@/components/shared/TeamMemberCard.vue'
+
+defineProps<{
+  team: Array<{
+    name: string
+    role: string
+    image: string
+  }>
+}>()
+</script>

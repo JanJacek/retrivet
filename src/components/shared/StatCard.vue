@@ -1,12 +1,3 @@
-<script setup lang="ts">
-defineProps<{
-  title: string
-  value: string
-  caption: string
-  tone?: 'default' | 'soft' | 'primary'
-}>()
-</script>
-
 <template>
   <article
     :class="[
@@ -32,3 +23,12 @@ defineProps<{
     </p>
   </article>
 </template>
+
+<script setup lang="ts">
+defineProps<{
+  title: string
+  value: string
+  caption: string
+  tone?: 'default' | 'soft' | 'primary'
+}>()
+</script>

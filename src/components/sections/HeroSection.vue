@@ -1,9 +1,3 @@
-<script setup lang="ts">
-defineProps<{
-  calendarLink: string
-}>()
-</script>
-
 <template>
   <section id="start" class="grid gap-8 py-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
     <div>
@@ -47,3 +41,9 @@ defineProps<{
     </div>
   </section>
 </template>
+
+<script setup lang="ts">
+defineProps<{
+  calendarLink: string
+}>()
+</script>

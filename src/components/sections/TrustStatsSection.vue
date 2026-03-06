@@ -1,16 +1,3 @@
-<script setup lang="ts">
-import StatCard from '@/components/shared/StatCard.vue'
-
-defineProps<{
-  stats: Array<{
-    title: string
-    value: string
-    caption: string
-    tone?: 'default' | 'soft' | 'primary'
-  }>
-}>()
-</script>
-
 <template>
   <section id="zaufanie" class="grid gap-4 py-10 sm:grid-cols-3">
     <StatCard
@@ -23,3 +10,16 @@ defineProps<{
     />
   </section>
 </template>
+
+<script setup lang="ts">
+import StatCard from '@/components/shared/StatCard.vue'
+
+defineProps<{
+  stats: Array<{
+    title: string
+    value: string
+    caption: string
+    tone?: 'default' | 'soft' | 'primary'
+  }>
+}>()
+</script>

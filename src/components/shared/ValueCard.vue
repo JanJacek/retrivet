@@ -1,11 +1,3 @@
-<script setup lang="ts">
-defineProps<{
-  title: string
-  text: string
-  tone?: 'default' | 'soft'
-}>()
-</script>
-
 <template>
   <article :class="['rounded-3xl p-5', tone === 'soft' ? 'bg-[var(--color-surface-soft)]' : 'bg-[var(--color-surface)] shadow-sm']">
     <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
@@ -16,3 +8,11 @@ defineProps<{
     </p>
   </article>
 </template>
+
+<script setup lang="ts">
+defineProps<{
+  title: string
+  text: string
+  tone?: 'default' | 'soft'
+}>()
+</script>

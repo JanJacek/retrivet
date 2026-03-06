@@ -1,59 +1,3 @@
-<script setup lang="ts">
-import { computed, ref } from 'vue'
-import ServiceCard from '@/components/shared/ServiceCard.vue'
-
-const props = defineProps<{
-  services: Array<{
-    name: string
-    category: string
-  }>
-}>()
-
-const servicesPerPage = 6
-const selectedCategory = ref('Wszystkie')
-const searchQuery = ref('')
-const visibleServicesCount = ref(servicesPerPage)
-
-const serviceCategories = computed(() => [
-  'Wszystkie',
-  ...new Set(props.services.map((service) => service.category)),
-])
-
-const filteredServices = computed(() => {
-  const query = searchQuery.value.trim().toLowerCase()
-  return props.services.filter((service) => {
-    const categoryMatch =
-      selectedCategory.value === 'Wszystkie' || service.category === selectedCategory.value
-    const queryMatch =
-      query.length === 0 ||
-      service.name.toLowerCase().includes(query) ||
-      service.category.toLowerCase().includes(query)
-    return categoryMatch && queryMatch
-  })
-})
-
-const visibleServices = computed(() => filteredServices.value.slice(0, visibleServicesCount.value))
-const hasMoreServices = computed(() => visibleServices.value.length < filteredServices.value.length)
-const canCollapseServices = computed(
-  () =>
-    filteredServices.value.length > servicesPerPage &&
-    visibleServicesCount.value > servicesPerPage,
-)
-
-function selectCategory(category: string) {
-  selectedCategory.value = category
-  visibleServicesCount.value = servicesPerPage
-}
-
-function showMoreServices() {
-  visibleServicesCount.value += servicesPerPage
-}
-
-function collapseServices() {
-  visibleServicesCount.value = servicesPerPage
-}
-</script>
-
 <template>
   <section id="uslugi" class="grid gap-8 py-10 lg:grid-cols-[0.9fr_1.1fr]">
     <div class="lg:order-2">
@@ -127,3 +71,59 @@ function collapseServices() {
     </div>
   </section>
 </template>
+
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import ServiceCard from '@/components/shared/ServiceCard.vue'
+
+const props = defineProps<{
+  services: Array<{
+    name: string
+    category: string
+  }>
+}>()
+
+const servicesPerPage = 6
+const selectedCategory = ref('Wszystkie')
+const searchQuery = ref('')
+const visibleServicesCount = ref(servicesPerPage)
+
+const serviceCategories = computed(() => [
+  'Wszystkie',
+  ...new Set(props.services.map((service) => service.category)),
+])
+
+const filteredServices = computed(() => {
+  const query = searchQuery.value.trim().toLowerCase()
+  return props.services.filter((service) => {
+    const categoryMatch =
+      selectedCategory.value === 'Wszystkie' || service.category === selectedCategory.value
+    const queryMatch =
+      query.length === 0 ||
+      service.name.toLowerCase().includes(query) ||
+      service.category.toLowerCase().includes(query)
+    return categoryMatch && queryMatch
+  })
+})
+
+const visibleServices = computed(() => filteredServices.value.slice(0, visibleServicesCount.value))
+const hasMoreServices = computed(() => visibleServices.value.length < filteredServices.value.length)
+const canCollapseServices = computed(
+  () =>
+    filteredServices.value.length > servicesPerPage &&
+    visibleServicesCount.value > servicesPerPage,
+)
+
+function selectCategory(category: string) {
+  selectedCategory.value = category
+  visibleServicesCount.value = servicesPerPage
+}
+
+function showMoreServices() {
+  visibleServicesCount.value += servicesPerPage
+}
+
+function collapseServices() {
+  visibleServicesCount.value = servicesPerPage
+}
+</script>

@@ -1,3 +1,19 @@
+<template>
+  <div class="min-h-screen pb-12">
+    <SiteHeader />
+
+    <main class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+      <HeroSection :calendar-link="calendarLink" />
+      <TrustStatsSection :stats="trustStats" />
+      <ServicesSection :services="services" />
+      <EmergencySection />
+      <ClinicSection :values="clinicValues" />
+      <TeamSection :team="team" />
+      <ContactSection />
+    </main>
+  </div>
+</template>
+
 <script setup lang="ts">
 import SiteHeader from '@/components/layout/SiteHeader.vue'
 import ClinicSection from '@/components/sections/ClinicSection.vue'
@@ -86,19 +102,3 @@ const team = [
   },
 ]
 </script>
-
-<template>
-  <div class="min-h-screen pb-12">
-    <SiteHeader />
-
-    <main class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-      <HeroSection :calendar-link="calendarLink" />
-      <TrustStatsSection :stats="trustStats" />
-      <ServicesSection :services="services" />
-      <EmergencySection />
-      <ClinicSection :values="clinicValues" />
-      <TeamSection :team="team" />
-      <ContactSection />
-    </main>
-  </div>
-</template>

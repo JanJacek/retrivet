@@ -1,10 +1,3 @@
-<script setup lang="ts">
-defineProps<{
-  name: string
-  category: string
-}>()
-</script>
-
 <template>
   <li class="rounded-2xl bg-[var(--color-surface)] p-4 shadow-sm">
     <p class="font-semibold">{{ name }}</p>
@@ -13,3 +6,10 @@ defineProps<{
     </p>
   </li>
 </template>
+
+<script setup lang="ts">
+defineProps<{
+  name: string
+  category: string
+}>()
+</script>

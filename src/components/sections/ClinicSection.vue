@@ -1,15 +1,3 @@
-<script setup lang="ts">
-import ValueCard from '@/components/shared/ValueCard.vue'
-
-defineProps<{
-  values: Array<{
-    title: string
-    text: string
-    tone?: 'default' | 'soft'
-  }>
-}>()
-</script>
-
 <template>
   <section id="klinika" class="py-10">
     <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
@@ -42,3 +30,15 @@ defineProps<{
     </div>
   </section>
 </template>
+
+<script setup lang="ts">
+import ValueCard from '@/components/shared/ValueCard.vue'
+
+defineProps<{
+  values: Array<{
+    title: string
+    text: string
+    tone?: 'default' | 'soft'
+  }>
+}>()
+</script>
