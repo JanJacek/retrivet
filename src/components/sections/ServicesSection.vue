@@ -21,15 +21,6 @@
           {{ category }}
         </button>
       </div>
-      <label class="mt-4 block">
-        <span class="sr-only">Szukaj usługi</span>
-        <input
-          v-model="searchQuery"
-          type="text"
-          placeholder="Szukaj usługi..."
-          class="w-full rounded-2xl bg-[var(--color-surface)] px-4 py-3 text-sm outline-none ring-1 ring-transparent transition placeholder:text-[var(--color-muted)] focus:ring-[var(--color-primary)]"
-        />
-      </label>
       <div class="min-h-[26rem]">
         <ul class="mt-4 grid gap-3 sm:grid-cols-2">
           <ServiceCard
@@ -83,10 +74,10 @@ const props = defineProps<{
   }>
 }>()
 
-const servicesPerPage = 6
+const collapsedServicesCount = 12
+const expandedServicesCount = Number.MAX_SAFE_INTEGER
 const selectedCategory = ref('Wszystkie')
-const searchQuery = ref('')
-const visibleServicesCount = ref(servicesPerPage)
+const visibleServicesCount = ref(collapsedServicesCount)
 
 const serviceCategories = computed(() => [
   'Wszystkie',
@@ -94,36 +85,37 @@ const serviceCategories = computed(() => [
 ])
 
 const filteredServices = computed(() => {
-  const query = searchQuery.value.trim().toLowerCase()
   return props.services.filter((service) => {
     const categoryMatch =
       selectedCategory.value === 'Wszystkie' || service.category === selectedCategory.value
-    const queryMatch =
-      query.length === 0 ||
-      service.name.toLowerCase().includes(query) ||
-      service.category.toLowerCase().includes(query)
-    return categoryMatch && queryMatch
+    return categoryMatch
   })
 })
 
-const visibleServices = computed(() => filteredServices.value.slice(0, visibleServicesCount.value))
-const hasMoreServices = computed(() => visibleServices.value.length < filteredServices.value.length)
+const visibleServices = computed(() =>
+  filteredServices.value.slice(0, visibleServicesCount.value),
+)
+const hasMoreServices = computed(
+  () =>
+    filteredServices.value.length > collapsedServicesCount &&
+    visibleServicesCount.value === collapsedServicesCount,
+)
 const canCollapseServices = computed(
   () =>
-    filteredServices.value.length > servicesPerPage &&
-    visibleServicesCount.value > servicesPerPage,
+    filteredServices.value.length > collapsedServicesCount &&
+    visibleServicesCount.value > collapsedServicesCount,
 )
 
 function selectCategory(category: string) {
   selectedCategory.value = category
-  visibleServicesCount.value = servicesPerPage
+  visibleServicesCount.value = collapsedServicesCount
 }
 
 function showMoreServices() {
-  visibleServicesCount.value += servicesPerPage
+  visibleServicesCount.value = expandedServicesCount
 }
 
 function collapseServices() {
-  visibleServicesCount.value = servicesPerPage
+  visibleServicesCount.value = collapsedServicesCount
 }
 </script>
