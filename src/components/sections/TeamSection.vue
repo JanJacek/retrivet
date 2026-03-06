@@ -1,5 +1,5 @@
 <template>
-  <section id="zespol" class="py-14">
+  <section id="zespol" class="pt-0 pb-14">
     <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
       Sekcja 6 • Zespół
     </p>
