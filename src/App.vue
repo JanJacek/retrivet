@@ -9,9 +9,19 @@
       <EmergencySection />
       <ClinicSection :values="clinicValues" />
       <TeamSection :team="team" />
+      <section id="sklep" class="py-14">
+        <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
+          Sekcja 9 • Sklep
+        </p>
+        <h2 class="mt-2 font-serif text-3xl">Sklep i produkty dla pacjentów</h2>
+        <p class="mt-4 max-w-3xl text-[var(--color-muted)]">
+          W sklepie przy przychodni znajdziesz karmy weterynaryjne, suplementy, preparaty
+          pielęgnacyjne i akcesoria rekomendowane przez naszych lekarzy.
+        </p>
+      </section>
       <section id="kariera" class="py-14">
         <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
-          Sekcja 9 • Kariera
+          Sekcja 10 • Kariera
         </p>
         <h2 class="mt-2 font-serif text-3xl">Dołącz do zespołu Retrivet</h2>
         <p class="mt-4 max-w-3xl text-[var(--color-muted)]">
@@ -20,14 +30,14 @@
           <a class="font-semibold text-[var(--color-ink)]" href="mailto:kariera@retrivet.pl">kariera@retrivet.pl</a>.
         </p>
       </section>
-      <section id="publikacje" class="py-14">
+      <section id="adopcja" class="py-14">
         <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
-          Sekcja 10 • Publikacje
+          Sekcja 11 • Adopcja
         </p>
-        <h2 class="mt-2 font-serif text-3xl">Poradniki i aktualności</h2>
+        <h2 class="mt-2 font-serif text-3xl">Wspieramy odpowiedzialną adopcję</h2>
         <p class="mt-4 max-w-3xl text-[var(--color-muted)]">
-          Regularnie publikujemy materiały o profilaktyce, żywieniu, opiece po zabiegach i
-          zdrowiu zwierząt senioralnych. Ta sekcja jest gotowa do podpięcia CMS lub bloga.
+          Współpracujemy z lokalnymi fundacjami i domami tymczasowymi. Pomagamy w przygotowaniu
+          zwierząt do adopcji, profilaktyce oraz konsultacjach zdrowotnych po przyjęciu pupila do domu.
         </p>
       </section>
       <DirectionsSection />

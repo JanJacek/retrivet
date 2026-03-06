@@ -50,8 +50,9 @@ import { ref } from 'vue'
 
 const navItems = [
   { id: 'kontakt', label: 'Kontakt', href: '#kontakt' },
+  { id: 'sklep', label: 'Sklep', href: '#sklep' },
   { id: 'kariera', label: 'Kariera', href: '#kariera' },
-  { id: 'publikacje', label: 'Publikacje', href: '#publikacje' },
+  { id: 'adopcja', label: 'Adopcja', href: '#adopcja' },
 ] as const
 
 const activeNav = ref<(typeof navItems)[number]['id'] | null>(null)
