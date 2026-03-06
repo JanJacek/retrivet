@@ -3,9 +3,9 @@
     <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
       Sekcja 6A • Nasi pacjenci
     </p>
-    <h2 class="mt-2 font-serif text-4xl leading-tight">Galeria, którą przeglądasz skrollem</h2>
+    <h2 class="mt-2 font-serif text-4xl leading-tight">Historie naszych pacjentów w kadrach</h2>
     <p class="mt-4 max-w-3xl text-[var(--color-muted)]">
-      Przewijaj w dół i oglądaj auto-swipe galerii. Jednocześnie widzisz 2 zdjęcia w jednym rzędzie.
+      Każde zdjęcie to mała opowieść o powrocie do zdrowia.
     </p>
 
     <div
@@ -19,7 +19,11 @@
             :key="photo.name"
             class="gallery-card relative overflow-hidden rounded-2xl border border-white/60 bg-white/70 shadow-md"
           >
-            <img class="h-[324px] w-full object-cover sm:h-[356px]" :src="photo.src" :alt="photo.alt" />
+            <img
+              class="h-[324px] w-full object-cover sm:h-[356px]"
+              :src="photo.src"
+              :alt="photo.alt"
+            />
             <figcaption
               class="absolute bottom-3 left-3 rounded-full bg-black/45 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm"
             >
@@ -105,7 +109,12 @@ const galleryTrack = ref<HTMLElement | null>(null)
 let ctx: gsap.Context | null = null
 
 onMounted(() => {
-  if (!patientsSection.value || !experiencePanel.value || !galleryViewport.value || !galleryTrack.value) {
+  if (
+    !patientsSection.value ||
+    !experiencePanel.value ||
+    !galleryViewport.value ||
+    !galleryTrack.value
+  ) {
     return
   }
   const panel = experiencePanel.value
