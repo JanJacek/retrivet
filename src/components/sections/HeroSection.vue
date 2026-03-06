@@ -14,19 +14,14 @@
         Troskliwa opieka weterynaryjna dla psów i kotów
       </h1>
       <p class="mt-5 max-w-xl text-[var(--color-muted)]">
-        W Retrivet łączymy szybkie decyzje kliniczne z empatycznym podejściem. Diagnoza,
-        leczenie i profilaktyka w jednym miejscu.
+        W Retrivet łączymy szybkie decyzje kliniczne z empatycznym podejściem. Diagnoza, leczenie i
+        profilaktyka w jednym miejscu.
       </p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a
           :href="calendarLink"
           class="rounded-full bg-[var(--color-ink)] px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90"
           >Zaplanuj wizytę</a
-        >
-        <a
-          href="tel:+48123456789"
-          class="rounded-full bg-[var(--color-surface)] px-5 py-3 text-sm font-semibold text-[var(--color-ink)] shadow-sm transition hover:-translate-y-0.5"
-          >Zadzwoń do recepcji</a
         >
       </div>
     </div>
@@ -78,36 +73,39 @@ onMounted(() => {
   initMagicScroll()
 
   ctx = gsap.context(() => {
-    gsap.timeline({
-      scrollTrigger: {
-        trigger: heroSection.value,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true,
-      },
-    })
+    gsap
+      .timeline({
+        scrollTrigger: {
+          trigger: heroSection.value,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      })
       .to(heroImage.value, { y: -86, ease: 'none' }, 0)
       .to(heroBadge.value, { y: -46, ease: 'none' }, 0)
 
     const statsSection = document.getElementById('zaufanie')
     if (statsSection) {
-      gsap.timeline({
-        scrollTrigger: {
-          trigger: statsSection,
-          start: 'top 70%',
-          end: 'bottom 25%',
-          scrub: true,
-        },
-      }).to(
-        heroBadge.value,
-        {
-          opacity: 0,
-          scale: 0.96,
-          ease: 'none',
-          duration: 0.24,
-        },
-        0.72,
-      )
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: statsSection,
+            start: 'top 70%',
+            end: 'bottom 25%',
+            scrub: true,
+          },
+        })
+        .to(
+          heroBadge.value,
+          {
+            opacity: 0,
+            scale: 0.96,
+            ease: 'none',
+            duration: 0.24,
+          },
+          0.72,
+        )
     }
   }, heroSection)
 })
