@@ -5,6 +5,8 @@
   --color-ink: #1f2937;
   --color-muted: #5d6b7b;
   --color-bg: #f5f8f6;
+  --bg-spot-1: #e7f4ee;
+  --bg-spot-2: #dff2ee;
   --color-surface: #ffffff;
   --color-surface-soft: #ebf3ef;
   --color-primary: #0f766e;
@@ -16,8 +18,8 @@
 body {
   font-family: "Manrope", "Segoe UI", sans-serif;
   color: var(--color-ink);
-  background: radial-gradient(circle at 10% 10%, #e7f4ee 0%, transparent 45%),
-    radial-gradient(circle at 85% 5%, #dff2ee 0%, transparent 38%), var(--color-bg);
+  background: radial-gradient(circle at 10% 10%, var(--bg-spot-1) 0%, transparent 45%),
+    radial-gradient(circle at 85% 5%, var(--bg-spot-2) 0%, transparent 38%), var(--color-bg);
 }
 
 .font-serif {
