@@ -1,6 +1,10 @@
 <template>
-  <section id="start" class="grid gap-8 py-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-    <div>
+  <section
+    id="start"
+    ref="heroSection"
+    class="grid gap-8 py-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center"
+  >
+    <div :style="textStyle" class="will-change-transform">
       <p
         class="mb-4 inline-block rounded-full bg-[var(--color-surface-soft)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-primary-strong)]"
       >
@@ -43,7 +47,63 @@
 </template>
 
 <script setup lang="ts">
+import { onMounted, onUnmounted, ref } from 'vue'
+
 defineProps<{
   calendarLink: string
 }>()
+
+const heroSection = ref<HTMLElement | null>(null)
+const textStyle = ref<Record<string, string>>({ transform: 'translate3d(0, 0px, 0)' })
+
+let rafId = 0
+let prefersReducedMotion = false
+let initialTop = 0
+
+function clamp(value: number, min: number, max: number) {
+  return Math.min(Math.max(value, min), max)
+}
+
+function updateParallax() {
+  if (!heroSection.value || prefersReducedMotion) {
+    return
+  }
+
+  const rect = heroSection.value.getBoundingClientRect()
+  const scrolledDistance = initialTop - rect.top
+  const rawProgress = scrolledDistance / (rect.height * 0.75)
+  const progress = clamp(rawProgress, 0, 1)
+
+  textStyle.value = {
+    transform: `translate3d(0, ${-progress * 120}px, 0)`,
+    opacity: `${1 - progress * 0.12}`,
+  }
+}
+
+function onScroll() {
+  if (rafId) {
+    return
+  }
+
+  rafId = window.requestAnimationFrame(() => {
+    updateParallax()
+    rafId = 0
+  })
+}
+
+onMounted(() => {
+  prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  initialTop = heroSection.value?.getBoundingClientRect().top ?? 0
+  updateParallax()
+  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('resize', onScroll)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('resize', onScroll)
+  if (rafId) {
+    window.cancelAnimationFrame(rafId)
+  }
+})
 </script>
