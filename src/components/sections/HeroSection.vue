@@ -1,5 +1,9 @@
 <template>
-  <section id="start" class="grid gap-8 py-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+  <section
+    id="start"
+    ref="heroSection"
+    class="grid gap-8 py-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center"
+  >
     <div>
       <p
         class="mb-4 inline-block rounded-full bg-[var(--color-surface-soft)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-primary-strong)]"
@@ -29,16 +33,18 @@
 
     <div class="relative lg:translate-y-6">
       <img
-        :style="imageStyle"
-        class="h-[26rem] w-full rounded-[2rem] object-cover shadow-xl"
+        ref="heroImage"
+        class="h-[26rem] w-full rounded-[2rem] object-cover shadow-xl will-change-transform"
         src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=1300&q=80"
         alt="Weterynarz badający psa"
       />
       <div
-        :style="badgeStyle"
-        class="absolute -bottom-5 left-5 w-52 rounded-2xl bg-white/95 p-4 shadow-lg"
+        ref="heroBadge"
+        class="absolute -bottom-5 left-5 w-52 rounded-2xl bg-white/95 p-4 shadow-lg will-change-transform"
       >
-        <p class="text-xs uppercase tracking-[0.12em] text-[var(--color-muted)]">Najbliższy wolny termin</p>
+        <p class="text-xs uppercase tracking-[0.12em] text-[var(--color-muted)]">
+          Najbliższy wolny termin
+        </p>
         <p class="mt-1 text-lg font-semibold">Wtorek, 12:40</p>
         <p class="text-sm text-[var(--color-muted)]">konsultacja internistyczna</p>
       </div>
@@ -48,69 +54,47 @@
 
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
+import { gsap, initMagicScroll } from '@/lib/magic-scroll'
 
 defineProps<{
   calendarLink: string
 }>()
 
-const imageStyle = ref<Record<string, string>>({
-  transform: 'translate3d(0, 0px, 0)',
-  willChange: 'transform',
-})
-const badgeStyle = ref<Record<string, string>>({
-  transform: 'translate3d(0, 0px, 0)',
-  willChange: 'transform',
-})
+const heroSection = ref<HTMLElement | null>(null)
+const heroImage = ref<HTMLElement | null>(null)
+const heroBadge = ref<HTMLElement | null>(null)
 
-let rafId = 0
-let prefersReducedMotion = false
-
-function clamp(value: number, min: number, max: number) {
-  return Math.min(Math.max(value, min), max)
-}
-
-function updateHeroMotion() {
-  if (prefersReducedMotion) {
-    return
-  }
-
-  const start = 260
-  const end = 980
-  const progress = clamp((window.scrollY - start) / (end - start), 0, 1)
-
-  imageStyle.value = {
-    transform: `translate3d(0, ${-progress * 34}px, 0)`,
-    willChange: 'transform',
-  }
-  badgeStyle.value = {
-    transform: `translate3d(0, ${-progress * 78}px, 0)`,
-    willChange: 'transform',
-  }
-}
-
-function onScroll() {
-  if (rafId) {
-    return
-  }
-
-  rafId = window.requestAnimationFrame(() => {
-    updateHeroMotion()
-    rafId = 0
-  })
-}
+let ctx: gsap.Context | null = null
 
 onMounted(() => {
-  prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  updateHeroMotion()
-  window.addEventListener('scroll', onScroll, { passive: true })
-  window.addEventListener('resize', onScroll)
+  if (!heroSection.value || !heroImage.value || !heroBadge.value) {
+    return
+  }
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return
+  }
+
+  initMagicScroll()
+
+  ctx = gsap.context(() => {
+    const statsSection = document.getElementById('zaufanie')
+
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: statsSection ?? heroSection.value,
+        start: statsSection ? 'top bottom' : 'top 20%',
+        end: statsSection ? 'bottom 35%' : 'bottom top',
+        scrub: true,
+      },
+    })
+      .to(heroImage.value, { y: -34, ease: 'none' }, 0)
+      .to(heroBadge.value, { y: -78, ease: 'none' }, 0)
+  }, heroSection)
 })
 
 onUnmounted(() => {
-  window.removeEventListener('scroll', onScroll)
-  window.removeEventListener('resize', onScroll)
-  if (rafId) {
-    window.cancelAnimationFrame(rafId)
-  }
+  ctx?.revert()
+  ctx = null
 })
 </script>
