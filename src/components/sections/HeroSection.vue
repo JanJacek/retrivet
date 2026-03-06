@@ -2,7 +2,7 @@
   <section
     id="start"
     ref="heroSection"
-    class="grid gap-8 py-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center"
+    class="grid gap-10 pb-10 pt-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center"
   >
     <div>
       <p
@@ -15,7 +15,7 @@
         <br />
         dla psów i kotów
       </h1>
-      <p class="mt-5 max-w-xl text-[var(--color-muted)]">
+      <p class="mt-5 max-w-xl text-[var(--color-muted)] leading-relaxed">
         W Retrivet łączymy szybkie decyzje kliniczne z empatycznym podejściem. Diagnoza, leczenie i
         profilaktyka w jednym miejscu.
       </p>

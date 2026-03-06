@@ -1,5 +1,5 @@
 <template>
-  <section id="uslugi" class="grid gap-8 py-10 lg:grid-cols-[0.9fr_1.1fr]">
+  <section id="uslugi" class="grid gap-10 py-14 lg:grid-cols-[0.9fr_1.1fr]">
     <div class="lg:order-2">
       <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
         Sekcja 3 • Usługi

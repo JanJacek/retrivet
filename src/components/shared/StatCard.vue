@@ -1,7 +1,7 @@
 <template>
   <article
     :class="[
-      'rounded-3xl p-6',
+      'rounded-3xl p-7',
       tone === 'primary'
         ? 'bg-[var(--color-primary)] text-white'
         : tone === 'soft'
@@ -17,8 +17,8 @@
     >
       {{ title }}
     </p>
-    <p class="mt-2 text-3xl font-semibold">{{ value }}</p>
-    <p :class="['mt-2 text-sm', tone === 'primary' ? 'text-white/80' : 'text-[var(--color-muted)]']">
+    <p class="mt-3 text-3xl font-semibold">{{ value }}</p>
+    <p :class="['mt-3 text-sm', tone === 'primary' ? 'text-white/80' : 'text-[var(--color-muted)]']">
       {{ caption }}
     </p>
   </article>

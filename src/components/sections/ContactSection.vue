@@ -1,6 +1,6 @@
 <template>
-  <section id="kontakt" class="grid gap-6 py-10 lg:grid-cols-[0.95fr_1.05fr]">
-    <div class="rounded-3xl bg-[var(--color-surface)] p-6 shadow-sm">
+  <section id="kontakt" class="grid gap-8 py-14 lg:grid-cols-[0.95fr_1.05fr]">
+    <div class="rounded-3xl bg-[var(--color-surface)] p-7 shadow-sm">
       <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
         Sekcja 7 • Kontakt
       </p>

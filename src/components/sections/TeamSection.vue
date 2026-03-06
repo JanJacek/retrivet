@@ -1,5 +1,5 @@
 <template>
-  <section id="zespol" class="grid gap-8 py-10 lg:grid-cols-[1.1fr_0.9fr]">
+  <section id="zespol" class="grid gap-10 py-14 lg:grid-cols-[1.1fr_0.9fr]">
     <div>
       <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
         Sekcja 6 • Zespół
@@ -30,7 +30,7 @@
 
     <div>
       <div
-        class="h-[26rem] overflow-y-auto rounded-3xl bg-[var(--color-surface-soft)]/70 p-3 sm:p-4"
+        class="h-[28rem] overflow-y-auto rounded-3xl bg-[var(--color-surface-soft)]/70 p-4 sm:p-5"
       >
         <div class="grid gap-4 grid-cols-1">
           <TeamMemberCard

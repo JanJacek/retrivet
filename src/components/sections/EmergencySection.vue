@@ -1,7 +1,7 @@
 <template>
   <section
     id="nagla-pomoc"
-    class="relative overflow-hidden rounded-[2rem] bg-[var(--color-ink)] px-6 py-10 text-white sm:px-10 sm:py-12"
+    class="relative overflow-hidden rounded-[2rem] bg-[var(--color-ink)] px-8 py-14 text-white sm:px-12 sm:py-16"
   >
     <div class="absolute -right-10 -top-14 h-44 w-44 rounded-full bg-white/10" />
     <div class="absolute -bottom-16 left-1/3 h-44 w-44 rounded-full bg-[var(--color-accent)]/35" />

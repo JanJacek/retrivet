@@ -1,5 +1,5 @@
 <template>
-  <section ref="statsSection" id="zaufanie" class="grid gap-4 pt-10 sm:grid-cols-3">
+  <section ref="statsSection" id="zaufanie" class="grid gap-4 pb-8 pt-6 sm:grid-cols-3">
     <div
       v-for="(stat, index) in stats"
       :key="stat.title"

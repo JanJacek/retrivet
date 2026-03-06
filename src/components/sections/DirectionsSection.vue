@@ -1,13 +1,13 @@
 <template>
-  <section id="dojazd" class="py-10">
+  <section id="dojazd" class="py-14">
     <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
       Sekcja 8 • Jak dojechać
     </p>
     <h2 class="mt-2 font-serif text-3xl">Dojazd do przychodni Retrivet</h2>
 
-    <div class="mt-6 grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+    <div class="mt-8 grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
       <div class="space-y-4">
-        <article class="rounded-3xl bg-[var(--color-surface)] p-5 shadow-sm">
+        <article class="rounded-3xl bg-[var(--color-surface)] p-6 shadow-sm">
           <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
             Samochodem
           </p>
@@ -17,7 +17,7 @@
           </p>
         </article>
 
-        <article class="rounded-3xl bg-[var(--color-surface-soft)] p-5">
+        <article class="rounded-3xl bg-[var(--color-surface-soft)] p-6">
           <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
             Komunikacją miejską
           </p>
@@ -27,7 +27,7 @@
           </p>
         </article>
 
-        <article class="rounded-3xl bg-[var(--color-surface)] p-5 shadow-sm">
+        <article class="rounded-3xl bg-[var(--color-surface)] p-6 shadow-sm">
           <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
             Dla opiekunów ze zwierzętami
           </p>

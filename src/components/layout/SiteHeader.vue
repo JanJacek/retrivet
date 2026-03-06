@@ -1,5 +1,5 @@
 <template>
-  <header class="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-6 sm:px-6 lg:px-8">
+  <header class="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-6 sm:px-7 lg:px-10">
     <div class="flex items-center gap-3">
       <div class="grid h-10 w-10 place-items-center rounded-xl bg-[var(--color-primary)] text-lg font-bold text-white">
         R

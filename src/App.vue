@@ -2,7 +2,7 @@
   <div class="min-h-screen pb-12">
     <SiteHeader />
 
-    <main class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+    <main class="mx-auto w-full max-w-7xl space-y-8 px-5 sm:px-7 lg:space-y-10 lg:px-10">
       <HeroSection :calendar-link="calendarLink" />
       <TrustStatsSection :stats="trustStats" />
       <ServicesSection :services="services" />

@@ -1,10 +1,10 @@
 <template>
-  <section id="klinika" class="py-10">
+  <section id="klinika" class="py-14">
     <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
       Sekcja 5 • Nasza klinika
     </p>
     <h2 class="mt-2 font-serif text-3xl">Miejsce, które tworzymy razem z opiekunami zwierząt</h2>
-    <div class="mt-6 grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+    <div class="mt-8 grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
       <div class="space-y-4">
         <div v-for="value in values" :key="value.title">
           <ValueCard :title="value.title" :text="value.text" :tone="value.tone" />
