@@ -109,8 +109,9 @@ const team = [
           <p class="mt-2 text-sm text-[var(--color-muted)]">poniedziałek - sobota</p>
         </article>
         <article class="rounded-3xl bg-[var(--color-primary)] p-6 text-white">
-          <p class="text-3xl font-semibold">Najbliższy wolny termin</p>
-          <p class="mt-2 text-sm text-white/80">Wtorek, 12:40 • konsultacja internistyczna</p>
+          <p class="text-sm font-semibold uppercase tracking-[0.12em] text-white/80">Doświadczenie</p>
+          <p class="mt-2 text-3xl font-semibold">14+ lat praktyki</p>
+          <p class="mt-2 text-sm text-white/80">zespół lekarzy i techników weterynarii</p>
         </article>
       </section>
 
