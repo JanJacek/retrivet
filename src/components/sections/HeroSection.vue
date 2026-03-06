@@ -78,18 +78,16 @@ onMounted(() => {
   initMagicScroll()
 
   ctx = gsap.context(() => {
-    const statsSection = document.getElementById('zaufanie')
-
     gsap.timeline({
       scrollTrigger: {
-        trigger: statsSection ?? heroSection.value,
-        start: statsSection ? 'top top' : 'top 20%',
-        end: statsSection ? 'bottom top' : 'bottom top',
+        trigger: heroSection.value,
+        start: 'top top',
+        end: 'bottom top',
         scrub: true,
       },
     })
-      .to(heroImage.value, { y: -34, ease: 'none' }, 0)
-      .to(heroBadge.value, { y: -78, ease: 'none' }, 0)
+      .to(heroImage.value, { y: -86, ease: 'none' }, 0)
+      .to(heroBadge.value, { y: -46, ease: 'none' }, 0)
   }, heroSection)
 })
 
