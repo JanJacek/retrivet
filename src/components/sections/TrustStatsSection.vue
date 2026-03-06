@@ -72,7 +72,9 @@ onMounted(() => {
       },
     })
 
-    cards.forEach((card, index) => {
+    const cardsInReverseOrder = [...cards].reverse()
+
+    cardsInReverseOrder.forEach((card, index) => {
       timeline.to(
         card,
         {
@@ -82,7 +84,7 @@ onMounted(() => {
           ease: 'none',
           duration: 0.24,
         },
-        0.24 + index * 0.16,
+        0.06 + index * 0.12,
       )
     })
 
