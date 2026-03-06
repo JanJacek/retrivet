@@ -18,8 +18,8 @@
 body {
   font-family: "Manrope", "Segoe UI", sans-serif;
   color: var(--color-ink);
-  background: radial-gradient(circle at 10% 10%, var(--bg-spot-1) 0%, transparent 45%),
-    radial-gradient(circle at 85% 5%, var(--bg-spot-2) 0%, transparent 38%), var(--color-bg);
+  background: radial-gradient(circle at 10% 10%, var(--bg-spot-1) 0%, transparent 58%),
+    radial-gradient(circle at 85% 5%, var(--bg-spot-2) 0%, transparent 52%), var(--color-bg);
 }
 
 .font-serif {

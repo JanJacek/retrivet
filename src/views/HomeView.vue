@@ -29,14 +29,14 @@ import TeamSection from '@/components/sections/TeamSection.vue'
 import TrustStatsSection from '@/components/sections/TrustStatsSection.vue'
 
 const sectionThemes = [
-  { id: 'start', bg: '#f5f8f6', spot1: '#e7f4ee', spot2: '#dff2ee' },
-  { id: 'zaufanie', bg: '#f1f8f3', spot1: '#def3e8', spot2: '#d6ecea' },
-  { id: 'uslugi', bg: '#f7f6f1', spot1: '#f0eee0', spot2: '#ece8d6' },
-  { id: 'nagla-pomoc', bg: '#edf3f9', spot1: '#dbe9f8', spot2: '#d5e2f3' },
-  { id: 'klinika', bg: '#f2f5fa', spot1: '#e0e9f6', spot2: '#d9e0f1' },
-  { id: 'zespol', bg: '#f6f3fa', spot1: '#e9e2f4', spot2: '#e2d9ee' },
-  { id: 'dojazd', bg: '#f3f5f7', spot1: '#e2e7ec', spot2: '#dbe2e8' },
-  { id: 'kontakt', bg: '#f5f8f6', spot1: '#e7f4ee', spot2: '#dff2ee' },
+  { id: 'start', bg: '#ecf5f0', spot1: '#cce9dd', spot2: '#c3e2d6' },
+  { id: 'zaufanie', bg: '#e9f6ee', spot1: '#bfe6d2', spot2: '#b4dccf' },
+  { id: 'uslugi', bg: '#f8f2e3', spot1: '#ecdcae', spot2: '#e4d29d' },
+  { id: 'nagla-pomoc', bg: '#e7effa', spot1: '#bdd3f2', spot2: '#b0c6e8' },
+  { id: 'klinika', bg: '#eaf0fa', spot1: '#c4d3ee', spot2: '#b8c6e3' },
+  { id: 'zespol', bg: '#f2ecfb', spot1: '#d9c9f0', spot2: '#ccbae6' },
+  { id: 'dojazd', bg: '#edf2f6', spot1: '#cad8e4', spot2: '#bdcfdd' },
+  { id: 'kontakt', bg: '#ecf5f0', spot1: '#cce9dd', spot2: '#c3e2d6' },
 ] as const
 
 let themeCtx: gsap.Context | null = null
